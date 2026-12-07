@@ -1,11 +1,17 @@
+const apiBase = String(import.meta.env.VITE_API_BASE || '').replace(/\/$/, '')
+
+function apiUrl(path) {
+  return `${apiBase}${path}`
+}
+
 export async function fetchMeta() {
-  const response = await fetch('/api/meta')
+  const response = await fetch(apiUrl('/api/meta'))
   if (!response.ok) throw new Error('无法读取服务配置')
   return response.json()
 }
 
 export async function streamChat(body, { onEvent, signal }) {
-  const response = await fetch('/api/chat', {
+  const response = await fetch(apiUrl('/api/chat'), {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
