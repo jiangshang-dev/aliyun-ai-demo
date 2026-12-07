@@ -1,0 +1,22 @@
+{
+  "name": "aliyun-ai-demo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "APP_ENV=development node server/index.js",
+    "build": "vite build",
+    "start": "APP_ENV=production NODE_ENV=production node server/index.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "dotenv": "^16.6.1",
+    "express": "^4.21.2",
+    "vue": "^3.5.13"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.2.1",
+    "vite": "^6.2.0"
+  }
+}
