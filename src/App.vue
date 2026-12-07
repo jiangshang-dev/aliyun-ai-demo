@@ -1,6 +1,7 @@
 <script setup>
 import { computed, nextTick, onMounted, reactive, ref, watch } from 'vue'
 import { fetchMeta, streamChat } from './api.js'
+import { renderMarkdown } from './markdown.js'
 
 const modes = [
   { id: 'llm', name: '大模型', desc: '通义千问，直接流式对话' },
@@ -234,19 +235,23 @@ function onKeydown(event) {
             <div class="who">{{ message.role === 'user' ? '你' : modeInfo.name }}</div>
             <p v-if="message.role === 'user'" class="text">{{ message.content }}</p>
             <template v-else>
-              <p v-if="message.reasoning" class="reasoning">{{ message.reasoning }}</p>
+              <div v-if="message.reasoning" class="reasoning md" v-html="renderMarkdown(message.reasoning)"></div>
               <ul v-if="message.activities.length" class="activities">
                 <li v-for="(activity, index) in message.activities" :key="index">{{ activity }}</li>
               </ul>
-              <p v-if="message.content" class="text">{{ message.content }}<i v-if="message.pending" class="caret"></i></p>
+              <div v-if="message.content" class="text md" v-html="renderMarkdown(message.content)"></div>
+              <i v-if="message.pending && message.content" class="caret"></i>
               <p v-else-if="message.pending" class="waiting">{{ message.status || '等待响应' }}<i class="caret"></i></p>
-              <ul v-if="message.sources.length" class="sources">
-                <li v-for="(source, index) in message.sources" :key="index">
-                  <strong>{{ source.title }}</strong>
-                  <em v-if="source.score !== undefined">{{ source.score }}</em>
-                  <span>{{ source.snippet }}</span>
-                </li>
-              </ul>
+              <details v-if="message.sources.length" class="cites">
+                <summary>引用来源 · {{ message.sources.length }}</summary>
+                <ul class="sources">
+                  <li v-for="(source, index) in message.sources" :key="index">
+                    <strong>{{ source.title }}</strong>
+                    <em v-if="source.score !== undefined">{{ source.score }}</em>
+                    <span>{{ source.snippet }}</span>
+                  </li>
+                </ul>
+              </details>
               <p v-if="message.error" class="error">{{ message.error }}</p>
             </template>
           </article>
