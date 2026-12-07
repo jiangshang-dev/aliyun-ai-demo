@@ -4,9 +4,9 @@ import { fetchMeta, streamChat } from './api.js'
 import { renderMarkdown } from './markdown.js'
 
 const modes = [
-  { id: 'llm', name: '大模型', desc: '通义千问，直接流式对话' },
+  // { id: 'llm', name: '大模型', desc: '通义千问，直接流式对话' },
   { id: 'knowledge', name: '知识库', desc: '已发布的知识问答服务' },
-  { id: 'agent', name: '智能体', desc: '托管智能体 Session API' },
+  // { id: 'agent', name: '智能体', desc: '托管智能体 Session API' },
 ]
 
 const prompts = {
@@ -173,47 +173,47 @@ function onKeydown(event) {
         </button>
       </nav>
 
-      <section class="config">
-        <h2>当前配置</h2>
-        <p v-if="metaError" class="warn">{{ metaError }}</p>
-        <dl v-else-if="meta">
-          <div>
-            <dt>密钥</dt>
-            <dd>{{ meta.keyHint || '未配置' }}</dd>
-          </div>
-          <div>
-            <dt>模型</dt>
-            <dd>{{ meta.model }}</dd>
-          </div>
-          <div>
-            <dt>业务空间</dt>
-            <dd>{{ meta.workspaceId || '未配置' }}</dd>
-          </div>
-          <div>
-            <dt>知识问答</dt>
-            <dd>{{ meta.knowledgeAgentId || '未配置' }}</dd>
-          </div>
-          <div>
-            <dt>智能体</dt>
-            <dd>{{ meta.agentId || '未配置' }}</dd>
-          </div>
-          <div>
-            <dt>运行环境</dt>
-            <dd>{{ meta.environmentId || '未配置' }}</dd>
-          </div>
-        </dl>
-        <p class="hint">改 <code>.env.development</code> 或 <code>.env.production</code> 后重启。密钥只留在服务端。</p>
-      </section>
+<!--      <section class="config">-->
+<!--        <h2>当前配置</h2>-->
+<!--        <p v-if="metaError" class="warn">{{ metaError }}</p>-->
+<!--        <dl v-else-if="meta">-->
+<!--          <div>-->
+<!--            <dt>密钥</dt>-->
+<!--            <dd>{{ meta.keyHint || '未配置' }}</dd>-->
+<!--          </div>-->
+<!--          <div>-->
+<!--            <dt>模型</dt>-->
+<!--            <dd>{{ meta.model }}</dd>-->
+<!--          </div>-->
+<!--          <div>-->
+<!--            <dt>业务空间</dt>-->
+<!--            <dd>{{ meta.workspaceId || '未配置' }}</dd>-->
+<!--          </div>-->
+<!--          <div>-->
+<!--            <dt>知识问答</dt>-->
+<!--            <dd>{{ meta.knowledgeAgentId || '未配置' }}</dd>-->
+<!--          </div>-->
+<!--          <div>-->
+<!--            <dt>智能体</dt>-->
+<!--            <dd>{{ meta.agentId || '未配置' }}</dd>-->
+<!--          </div>-->
+<!--          <div>-->
+<!--            <dt>运行环境</dt>-->
+<!--            <dd>{{ meta.environmentId || '未配置' }}</dd>-->
+<!--          </div>-->
+<!--        </dl>-->
+<!--        <p class="hint">改 <code>.env.development</code> 或 <code>.env.production</code> 后重启。密钥只留在服务端。</p>-->
+<!--      </section>-->
     </aside>
 
     <main class="main">
-      <header class="top">
-        <div>
-          <h1>{{ modeInfo.name }}</h1>
-          <p>{{ modeInfo.desc }}</p>
-        </div>
-        <button type="button" class="ghost" @click="newChat">新对话</button>
-      </header>
+<!--      <header class="top">-->
+<!--        <div>-->
+<!--          <h1>{{ modeInfo.name }}</h1>-->
+<!--          <p>{{ modeInfo.desc }}</p>-->
+<!--        </div>-->
+<!--        <button type="button" class="ghost" @click="newChat">新对话</button>-->
+<!--      </header>-->
 
       <div ref="scroller" class="scroll">
         <div class="thread">
