@@ -5,7 +5,7 @@ import { renderMarkdown } from './markdown.js'
 
 const modes = [
   // { id: 'llm', name: '大模型', desc: '通义千问，直接流式对话' },
-  { id: 'knowledge', name: '知识库', desc: '已发布的知识问答服务' },
+  { id: 'knowledge', name: '知识库问答', desc: '已发布的知识问答服务' },
   // { id: 'agent', name: '智能体', desc: '托管智能体 Session API' },
 ]
 
@@ -153,10 +153,10 @@ function onKeydown(event) {
   <div class="app">
     <aside class="side">
       <div class="brand">
-        <span class="seal">炼</span>
+<!--        <span class="seal">炼</span>-->
         <div>
-          <strong>百炼对话</strong>
-          <em>流式 Demo</em>
+          <strong>AI对话</strong>
+<!--          <em>流式 Demo</em>-->
         </div>
       </div>
 
@@ -169,7 +169,7 @@ function onKeydown(event) {
           @click="mode = item.id"
         >
           <span>{{ item.name }}</span>
-          <small>{{ item.desc }}</small>
+<!--          <small>{{ item.desc }}</small>-->
         </button>
       </nav>
 
