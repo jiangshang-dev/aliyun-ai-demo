@@ -10,12 +10,12 @@ const modes = [
 ]
 
 const prompts = {
-  llm: ['用三句话介绍阿里云百炼', '帮我列一个学习 Vue 3 的一周计划'],
+  // llm: ['用三句话介绍阿里云百炼', '帮我列一个学习 Vue 3 的一周计划'],
   knowledge: ['这些资料主要在讲什么？', '请根据知识库做一段简要概述'],
-  agent: ['请简要介绍你能做什么', '你现在可以调用哪些工具？'],
+  // agent: ['请简要介绍你能做什么', '你现在可以调用哪些工具？'],
 }
 
-const mode = ref('llm')
+const mode = ref(modes[0].id)
 const draft = ref('')
 const meta = ref(null)
 const metaError = ref('')
@@ -24,28 +24,28 @@ const scroller = ref(null)
 let controller = null
 
 const threads = reactive({
-  llm: { sessionId: '', messages: [] },
+  // llm: { sessionId: '', messages: [] },
   knowledge: { sessionId: '', messages: [] },
-  agent: { sessionId: '', messages: [] },
+  // agent: { sessionId: '', messages: [] },
 })
 
 const current = computed(() => threads[mode.value])
-const modeInfo = computed(() => modes.find((item) => item.id === mode.value))
+const modeInfo = computed(() => modes.find((item) => item.id === mode.value) || modes[0])
 const ready = computed(() => {
   if (!meta.value) return false
-  if (mode.value === 'llm') return meta.value.llmReady
+  // if (mode.value === 'llm') return meta.value.llmReady
   if (mode.value === 'knowledge') return meta.value.knowledgeReady
-  return meta.value.agentReady
+  // return meta.value.agentReady
 })
 const blocked = computed(() => {
   if (!meta.value) return metaError.value || '正在读取配置'
   if (mode.value === 'knowledge' && !meta.value.knowledgeReady) {
     return `知识库还不能调用。在 .env.development 填写 ${meta.value.knowledgeMissing.join('、')}，保存后重启 npm run dev。`
   }
-  if (mode.value === 'agent' && !meta.value.agentReady) {
-    return `托管智能体没有对外分享链接，这个页面通过 Session API 对话。请填写 ${meta.value.agentMissing.join('、')} 后重启。`
-  }
-  if (mode.value === 'llm' && !meta.value.llmReady) return '请在 .env.development 填写 BAILIAN_API_KEY 后重启。'
+  // if (mode.value === 'agent' && !meta.value.agentReady) {
+  //   return `托管智能体没有对外分享链接，这个页面通过 Session API 对话。请填写 ${meta.value.agentMissing.join('、')} 后重启。`
+  // }
+  // if (mode.value === 'llm' && !meta.value.llmReady) return '请在 .env.development 填写 BAILIAN_API_KEY 后重启。'
   return ''
 })
 
@@ -232,7 +232,7 @@ function onKeydown(event) {
           </section>
 
           <article v-for="message in current.messages" :key="message.id" :class="['msg', message.role]">
-            <div class="who">{{ message.role === 'user' ? '你' : modeInfo.name }}</div>
+            <div class="who">{{ message.role === 'user' ? '你' : modeInfo?.name }}</div>
             <p v-if="message.role === 'user'" class="text">{{ message.content }}</p>
             <template v-else>
               <div v-if="message.reasoning" class="reasoning md" v-html="renderMarkdown(message.reasoning)"></div>

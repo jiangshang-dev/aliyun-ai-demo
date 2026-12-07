@@ -79,8 +79,13 @@ if (isProd) {
 function listen() {
   const server = app.listen(port, host, () => {
     const meta = publicMeta(cfg)
+    const apiBase = String(process.env.VITE_API_BASE || '').replace(/\/$/, '')
     console.log(`百炼流式对话  http://${host}:${port}`)
     console.log(`配置文件      .env.${appEnv}`)
+    if (apiBase) {
+      console.log(`对话接口      ${apiBase}`)
+      console.log('本机不读取密钥。页面会直接请求上面的地址，下面的「缺少」不影响打开页面。')
+    }
     console.log(`大模型        ${meta.llmReady ? meta.model : '未就绪'}  ${cfg.llmBaseUrl}`)
     console.log(`知识库        ${meta.knowledgeReady ? meta.knowledgeAgentId : `缺少 ${meta.knowledgeMissing.join(', ')}`}`)
     console.log(`托管智能体    ${meta.agentReady ? meta.agentId : `缺少 ${meta.agentMissing.join(', ')}`}`)
