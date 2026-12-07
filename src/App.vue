@@ -241,7 +241,7 @@ function onKeydown(event) {
               </ul>
               <div v-if="message.content" class="text md" v-html="renderMarkdown(message.content)"></div>
               <i v-if="message.pending && message.content" class="caret"></i>
-              <p v-else-if="message.pending" class="waiting">{{ message.status || '等待响应' }}<i class="caret"></i></p>
+              <p v-if="message.pending && !message.content" class="waiting">{{ message.status || '等待响应' }}<i class="caret"></i></p>
               <details v-if="message.sources.length" class="cites">
                 <summary>引用来源 · {{ message.sources.length }}</summary>
                 <ul class="sources">
