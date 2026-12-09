@@ -52,6 +52,8 @@ def config():
         "auto_approve": os.environ.get("AGENT_AUTO_APPROVE", "true").strip().lower() not in ("0", "false", "no"),
         "llm_timeout": number(os.environ.get("LLM_TIMEOUT_MS"), 120),
         "knowledge_timeout": number(os.environ.get("KNOWLEDGE_TIMEOUT_MS"), 120),
+        "knowledge_empty": os.environ.get("KNOWLEDGE_EMPTY_REPLY", "知识库中没有检索到相关内容。").strip()
+        or "知识库中没有检索到相关内容。",
         "agent_timeout": number(os.environ.get("AGENT_TIMEOUT_MS"), 180),
     }
 
@@ -235,6 +237,7 @@ def chat_knowledge(cfg, messages, emit):
     reasoning = ""
     answer = ""
     sources = []
+    streamed = False
     last_status = ""
     url = f"{cfg['maas']}/api/v2/apps/knowledge/chat"
     body = {
@@ -285,6 +288,14 @@ def chat_knowledge(cfg, messages, emit):
             emit({"type": "reasoning", "text": reasoning})
             continue
         answer += piece
+        if sources:
+            streamed = True
+            emit({"type": "answer", "text": answer})
+    if not sources:
+        if reasoning:
+            emit({"type": "reasoning", "text": ""})
+        emit({"type": "answer", "text": cfg["knowledge_empty"]})
+    elif answer and not streamed:
         emit({"type": "answer", "text": answer})
 
 

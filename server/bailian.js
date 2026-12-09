@@ -25,6 +25,7 @@ export function readConfig() {
     autoApprove: !/^(0|false|no)$/i.test(process.env.AGENT_AUTO_APPROVE || 'true'),
     llmTimeout: number(process.env.LLM_TIMEOUT_MS, 120000),
     knowledgeTimeout: number(process.env.KNOWLEDGE_TIMEOUT_MS, 120000),
+    knowledgeEmptyReply: text(process.env.KNOWLEDGE_EMPTY_REPLY) || '知识库中没有检索到相关内容。',
     agentTimeout: number(process.env.AGENT_TIMEOUT_MS, 180000),
   }
 }
@@ -120,6 +121,7 @@ export async function chatKnowledge(cfg, { messages, emit, signal }) {
   let reasoning = ''
   let answer = ''
   const sources = []
+  let streamed = false
   let lastStatus = ''
   emit({ type: 'status', text: '正在连接知识库' })
 
@@ -173,8 +175,18 @@ export async function chatKnowledge(cfg, { messages, emit, signal }) {
       return
     }
     answer += piece
-    emit({ type: 'answer', text: answer })
+    if (sources.length) {
+      streamed = true
+      emit({ type: 'answer', text: answer })
+    }
   })
+
+  if (!sources.length) {
+    if (reasoning) emit({ type: 'reasoning', text: '' })
+    emit({ type: 'answer', text: cfg.knowledgeEmptyReply })
+  } else if (answer && !streamed) {
+    emit({ type: 'answer', text: answer })
+  }
 }
 
 export async function chatAgent(cfg, { sessionId, messages, emit, signal }) {
