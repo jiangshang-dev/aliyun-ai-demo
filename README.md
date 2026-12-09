@@ -7,6 +7,7 @@
 阿里云百炼的流式对话示例。一个页面里接通大模型、知识库问答和托管智能体，密钥只留在服务端，浏览器拿不到。
 
 仓库：<https://github.com/jiangshang-dev/aliyun-ai-demo>
+百炼控制台：https://bailian.console.aliyun.com/cn-beijing/rag/knowledge/detail/3hmxii6hdf?fromCreate=true
 
 ## 先 Star，再 Clone
 
